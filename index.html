@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Filtration & Pumping System - FYP Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-tint"></i>
+                <span>AquaFlow System</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#sensors">Sensors</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="water-animation"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Water Filtration & Pumping System</h1>
+            <p>Advanced IoT-based water quality monitoring and management system for sustainable water usage</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-flask"></i>
+                    <span>pH Monitoring</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-ruler-vertical"></i>
+                    <span>Level Detection</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-seedling"></i>
+                    <span>Soil Analysis</span>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToSection('dashboard')">
+                View Dashboard <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2>Real-Time Monitoring Dashboard</h2>
+            <div class="dashboard-grid">
+                <!-- pH Sensor Card -->
+                <div class="sensor-card">
+                    <div class="card-header">
+                        <i class="fas fa-flask"></i>
+                        <h3>pH Sensor</h3>
+                        <span class="status online">Online</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="gauge-container">
+                            <canvas id="phGauge" width="200" height="200"></canvas>
+                        </div>
+                        <div class="sensor-data">
+                            <div class="data-item">
+                                <span class="label">Rain Water pH:</span>
+                                <span class="value" id="phValue">7.2</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="label">Status:</span>
+                                <span class="status-text" id="phStatus">Optimal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ultrasonic Level Sensor Card -->
+                <div class="sensor-card">
+                    <div class="card-header">
+                        <i class="fas fa-ruler-vertical"></i>
+                        <h3>Water Level Sensor</h3>
+                        <span class="status online">Online</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="level-indicator">
+                            <div class="tank-visual">
+                                <div class="tank">
+                                    <div class="water-level" id="waterLevel"></div>
+                                </div>
+                            </div>
+                            <div class="level-data">
+                                <div class="data-item">
+                                    <span class="label">Water Level:</span>
+                                    <span class="value" id="levelValue">75%</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="label">Volume:</span>
+                                    <span class="value" id="volumeValue">150L</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soil Moisture Sensor Card -->
+                <div class="sensor-card">
+                    <div class="card-header">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Soil Moisture Sensor</h3>
+                        <span class="status online">Online</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="moisture-indicator">
+                            <div class="moisture-gauge">
+                                <canvas id="moistureGauge" width="150" height="150"></canvas>
+                            </div>
+                            <div class="moisture-data">
+                                <div class="data-item">
+                                    <span class="label">Moisture Level:</span>
+                                    <span class="value" id="moistureValue">45%</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="label">Status:</span>
+                                    <span class="status-text" id="moistureStatus">Good</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pump Control Card -->
+                <div class="sensor-card pump-control">
+                    <div class="card-header">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Pump Control System</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="pump-grid">
+                            <div class="pump-item">
+                                <div class="pump-header">
+                                    <i class="fas fa-tint"></i>
+                                    <span>Water Pump 1</span>
+                                </div>
+                                <div class="pump-details">
+                                    <div class="pump-status">
+                                        <span class="label">Status:</span>
+                                        <span class="status-indicator" id="pump1Status">OFF</span>
+                                    </div>
+                                    <div class="pump-trigger">
+                                        <span class="label">Trigger:</span>
+                                        <span class="value">Water Level Control</span>
+                                    </div>
+                                    <div class="pump-sensor">
+                                        <span class="label">Sensor:</span>
+                                        <span class="value">Ultrasonic</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pump-item">
+                                <div class="pump-header">
+                                    <i class="fas fa-seedling"></i>
+                                    <span>Water Pump 2</span>
+                                </div>
+                                <div class="pump-details">
+                                    <div class="pump-status">
+                                        <span class="label">Status:</span>
+                                        <span class="status-indicator" id="pump2Status">OFF</span>
+                                    </div>
+                                    <div class="pump-trigger">
+                                        <span class="label">Trigger:</span>
+                                        <span class="value">Soil Moisture Control</span>
+                                    </div>
+                                    <div class="pump-sensor">
+                                        <span class="label">Sensor:</span>
+                                        <span class="value">Soil Moisture</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3>pH Level Trends</h3>
+                    <canvas id="phChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Water Level History</h3>
+                    <canvas id="levelChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Soil Moisture Trends</h3>
+                    <canvas id="moistureChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sensors Section -->
+    <section id="sensors" class="sensors">
+        <div class="container">
+            <h2>Sensor Specifications</h2>
+            <div class="sensors-grid">
+                <div class="sensor-spec">
+                    <div class="spec-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>pH Sensor</h3>
+                    <p>Measures acidity/alkalinity of rainwater with high precision. Range: 0-14 pH units.</p>
+                    <ul>
+                        <li>Accuracy: ±0.1 pH</li>
+                        <li>Response Time: < 1 second</li>
+                        <li>Operating Temperature: 0-60°C</li>
+                    </ul>
+                </div>
+                <div class="sensor-spec">
+                    <div class="spec-icon">
+                        <i class="fas fa-ruler-vertical"></i>
+                    </div>
+                    <h3>Ultrasonic Sensor</h3>
+                    <p>Non-contact water level measurement in storage tanks with millimeter accuracy.</p>
+                    <ul>
+                        <li>Range: 2cm - 4m</li>
+                        <li>Accuracy: ±3mm</li>
+                        <li>Operating Frequency: 40kHz</li>
+                    </ul>
+                </div>
+                <div class="sensor-spec">
+                    <div class="spec-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Soil Moisture Sensor</h3>
+                    <p>Capacitive soil moisture sensor measuring soil water content for intelligent irrigation control.</p>
+                    <ul>
+                        <li>Range: 0-100% moisture</li>
+                        <li>Resolution: 12-bit ADC</li>
+                        <li>Response Time: < 1 second</li>
+                        <li>Operating Voltage: 3.3V</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About the Project</h2>
+                    <p>This Final Year Project presents an innovative IoT-based water filtration and pumping system designed to optimize water usage and quality monitoring. The system integrates multiple sensors to provide comprehensive water management solutions.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-cloud-rain"></i>
+                            <div>
+                                <h4>Rainwater Collection</h4>
+                                <p>Automated collection and pH monitoring of rainwater for sustainable water usage.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Real-time Monitoring</h4>
+                                <p>Continuous monitoring of water levels, pH, and soil conditions with instant alerts.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <div>
+                                <h4>Smart Irrigation</h4>
+                                <p>Intelligent soil moisture and pH analysis for optimal plant growth and water conservation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="system-diagram">
+                        <div class="diagram-component">
+                            <i class="fas fa-cloud-rain"></i>
+                            <span>Rain Collection</span>
+                        </div>
+                        <div class="diagram-arrow">→</div>
+                        <div class="diagram-component">
+                            <i class="fas fa-flask"></i>
+                            <span>pH Testing</span>
+                        </div>
+                        <div class="diagram-arrow">→</div>
+                        <div class="diagram-component">
+                            <i class="fas fa-filter"></i>
+                            <span>Filtration</span>
+                        </div>
+                        <div class="diagram-arrow">→</div>
+                        <div class="diagram-component">
+                            <i class="fas fa-seedling"></i>
+                            <span>Smart Irrigation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AquaFlow System</h3>
+                    <p>Advanced water filtration and pumping system for sustainable water management.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#sensors">Sensors</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>FYP Project - Water Filtration & Pumping System</p>
+                    <p>IoT-based Smart Water Management</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AquaFlow System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
